@@ -40,8 +40,7 @@ class MorphMapGenerator
             })->toArray();
     }
 
-    /** @return array<class-string, mixed> */
-    private function resolveMorphFromModelClass(ReflectionClass $reflection): ?array
+    private function resolveMorphFromModelClass(ReflectionClass $reflection): array
     {
         /** @var \Illuminate\Database\Eloquent\Model $model */
         $model = $reflection->newInstanceWithoutConstructor();
