@@ -42,7 +42,7 @@ class MorphMapGeneratorServiceProvider extends ServiceProvider
         }
 
         if (config('morph-map-generator.autogenerate')) {
-            $discoveredModels = DiscoverModels::create()
+            $discoveredModels = $this->app->make(DiscoverModels::class)
                 ->withBasePath(base_path(config('morph-map-generator.base_directory')))
                 ->withPaths(config('morph-map-generator.paths'))
                 ->withBaseModels(config('morph-map-generator.base_models'))

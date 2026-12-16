@@ -22,7 +22,7 @@ class CacheMorphMapCommand extends Command
             'ignored_models' => $ignoredModels,
         ] = config('morph-map-generator');
 
-        $discoveredModels = DiscoverModels::create()
+        $discoveredModels = app(DiscoverModels::class)
             ->ignoreModels($ignoredModels)
             ->withBasePath(base_path($baseDir))
             ->withPaths($paths)

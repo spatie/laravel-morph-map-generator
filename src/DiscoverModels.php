@@ -30,7 +30,7 @@ class DiscoverModels
 
     public static function create(): self
     {
-        return new self();
+        return new static();
     }
 
     public function withPaths(array $paths): self
@@ -86,7 +86,7 @@ class DiscoverModels
             ->reject(fn (ReflectionClass $reflection) => $reflection->isAbstract());
     }
 
-    private function fullyQualifiedClassNameFromFile(SplFileInfo $file): string
+    protected function fullyQualifiedClassNameFromFile(SplFileInfo $file): string
     {
         $class = trim(Str::replaceFirst($this->basePath, '', $file->getRealPath()), DIRECTORY_SEPARATOR);
 
@@ -99,7 +99,7 @@ class DiscoverModels
         return $this->rootNamespace . $class;
     }
 
-    private function shouldClassBeIncluded(string $class): bool
+    protected function shouldClassBeIncluded(string $class): bool
     {
         if (in_array($class, $this->ignoredModels)) {
             return false;
@@ -118,7 +118,7 @@ class DiscoverModels
         return false;
     }
 
-    private function getAutoloadedFiles($composerJsonPath): array
+    protected function getAutoloadedFiles($composerJsonPath): array
     {
         if (! file_exists($composerJsonPath)) {
             return [];

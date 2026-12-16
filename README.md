@@ -148,6 +148,35 @@ Be warned! When the output of the closure above is not stable then you'll manual
 
 You may set the resolver in the `boot` method of one of your service providers.
 
+### Discovering models with Composer
+
+For modular applications where directory names don't match namespaces, you can opt in to Composer's PSR-4 mappings. For example, a model in `Modules/Blog/app/Models/Post.php` can use the namespace `Modules\Blog\Models`.
+
+Bind the Composer discoverer in the `register` method of your application's service provider:
+
+```php
+use Spatie\LaravelMorphMapGenerator\ComposerDiscoverModels;
+use Spatie\LaravelMorphMapGenerator\DiscoverModels;
+
+public function register(): void
+{
+    $this->app->bind(DiscoverModels::class, ComposerDiscoverModels::class);
+}
+```
+
+Configure the directories to search in `config/morph-map-generator.php`. Paths already support wildcards:
+
+```php
+'paths' => [
+    app_path(),
+    base_path('Modules/*/app/Models'),
+],
+```
+
+The Composer discoverer uses the most specific matching PSR-4 directory from the registered Composer 2 loaders. When no mapping matches, it falls back to the existing `base_directory` and root namespace behavior. Existing installations keep the default discoverer unless they add the binding above.
+
+The binding applies to automatic discovery and `morph-map:cache`. Clear an existing morph map cache with `php artisan morph-map:clear` after changing discoverers. You can also bind your own `DiscoverModels` subclass and override its protected discovery methods.
+
 ### Models outside your path
 
 Some models like the default Laravel User model and models defined by packages will not be discovered by this package since it only searches for models within the app path and not the complete vendor directory. You can include these models in your morph map by using the default [morph map](https://laravel.com/docs/12.x/eloquent-relationships#custom-polymorphic-types) feature from Laravel:
