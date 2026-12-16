@@ -2,6 +2,14 @@
 
 All notable changes to `laravel-morph-map-generator` will be documented in this file
 
+## 1.5.0 - 2026-12-16
+
+* Add opt-in Composer PSR-4 model discovery for modular applications in https://github.com/spatie/laravel-morph-map-generator/pull/28.
+* Allow custom discoverers through Laravel's container during automatic discovery and morph map caching.
+* Keep the existing discoverer and configuration as the defaults.
+
+This release is based on 1.4.1 and includes #28 plus documentation and CI updates only.
+
 ## 1.4.1 - 2026-08-02
 
 ### What's Changed
