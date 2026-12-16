@@ -2,6 +2,22 @@
 
 All notable changes to `laravel-morph-map-generator` will be documented in this file
 
+## 1.5.0 - 2026-12-16
+
+### Added
+
+Opt-in Composer PSR-4 model discovery for modular applications, including layouts such as `Modules/Blog/app/Models/Post.php` with the namespace `Modules\Blog\Models` (#28).
+
+Applications can bind `DiscoverModels` to `ComposerDiscoverModels`, or to their own subclass. The binding applies to automatic discovery and `morph-map:cache`. Existing discovery behavior and configuration remain the defaults.
+
+See the [README](https://github.com/spatie/laravel-morph-map-generator/tree/1.5.0#discovering-models-with-composer) for the binding and wildcard path example. Clear an existing morph map cache after opting in.
+
+### Release scope
+
+Based on 1.4.1, with #28 plus documentation and CI updates. The only additional source correction is a behavior-preserving private return type (`?array` to `array`) required by Psalm; the method already always returns an array or throws.
+
+**Full changelog:** https://github.com/spatie/laravel-morph-map-generator/compare/1.4.1...1.5.0
+
 ## 1.4.1 - 2026-08-02
 
 ### What's Changed
